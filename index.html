@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Taj Mahal 3D — Interactive Architectural Expedition</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./src/styles.css" />
+  </head>
+  <body>
+    <!-- Initial Loading Screen -->
+    <div id="preloader" class="preloader">
+      <div class="preloader-inner">
+        <div class="preloader-crest">✦</div>
+        <p class="preloader-kicker">AGRA · 1632 – 1653</p>
+        <h1 class="preloader-title">TAJ MAHAL</h1>
+        <p class="preloader-sub">Crafting Makrana marble, sandstone &amp; reflections…</p>
+        <div class="preloader-bar"><span></span></div>
+      </div>
+    </div>
+
+    <!-- Fixed 3D WebGL Viewport -->
+    <canvas id="taj-canvas" aria-label="Interactive 3D Taj Mahal"></canvas>
+
+    <!-- 3D Projected Hotspot Overlay Layer -->
+    <div id="hotspot-layer" class="hotspot-layer"></div>
+
+    <!-- Top Glassmorphic Header & Atmosphere Bar -->
+    <header class="hud-header">
+      <div class="brand-lockup">
+        <span class="brand-emblem">✦</span>
+        <div>
+          <span class="brand-name">TAJ MAHAL</span>
+          <span class="brand-tag">3D ARCHITECTURAL EXPEDITION</span>
+        </div>
+      </div>
+
+      <div class="hud-controls">
+        <div class="atmosphere-switcher" role="group" aria-label="Time of day lighting">
+          <button class="atmo-btn" data-preset="dawn" title="Dawn mist">Dawn</button>
+          <button class="atmo-btn" data-preset="golden" title="Golden hour sun">
+            Golden Hour
+          </button>
+          <button class="atmo-btn is-active" data-preset="noon" title="Crisp azure daylight">
+            Daylight
+          </button>
+          <button class="atmo-btn" data-preset="night" title="Moonlit Sharad Purnima">
+            Moonlit
+          </button>
+        </div>
+
+        <button id="toggle-hotspots-btn" class="pill-btn is-active" type="button">
+          <span class="dot"></span>
+          <span>Hotspots</span>
+        </button>
+
+        <button id="toggle-mode-btn" class="pill-btn primary-pill" type="button">
+          <span id="mode-btn-label">360° Free Explore</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Hero Opening Title (visible at scroll top) -->
+    <section id="hero-overlay" class="hero-overlay">
+      <p class="hero-kicker">RAUZA-I-MUNAWWARA · UNESCO WORLD HERITAGE</p>
+      <h1 class="hero-title">The Crown of Palaces</h1>
+    </section>
+
+    <div id="scroll-cue" class="scroll-cue">
+      <span class="scroll-mouse"><span></span></span>
+      <span class="scroll-text">SCROLL TO EXPLORE</span>
+    </div>
+
+    <!-- Dynamic Chapter Narrative Card (Bottom-Left) -->
+    <aside id="chapter-card" class="chapter-card" aria-live="polite">
+      <div class="chapter-meta">
+        <span id="chapter-index" class="chapter-index">01</span>
+        <span id="chapter-era" class="chapter-era">1632 · THE ROYAL APPROACH</span>
+      </div>
+      <h2 id="chapter-title" class="chapter-title">The Mirror of Paradise</h2>
+      <p id="chapter-subtitle" class="chapter-subtitle">Charbagh Gardens &amp; Reflecting Pool</p>
+      <p id="chapter-desc" class="chapter-desc"></p>
+      <div class="chapter-actions">
+        <button id="prev-chapter-btn" class="nav-arrow-btn" type="button" aria-label="Previous view">
+          ← Prev
+        </button>
+        <div class="chapter-progress-track">
+          <div id="chapter-progress-fill" class="chapter-progress-fill"></div>
+        </div>
+        <button id="next-chapter-btn" class="nav-arrow-btn" type="button" aria-label="Next view">
+          Next →
+        </button>
+      </div>
+    </aside>
+
+    <!-- Selected Hotspot Architectural Inspector Card -->
+    <aside id="hotspot-card" class="hotspot-card is-hidden" aria-live="polite">
+      <button id="close-hotspot-btn" class="close-btn" type="button" aria-label="Close detail">
+        ✕
+      </button>
+      <p id="hs-card-sub" class="hs-card-sub"></p>
+      <h3 id="hs-card-title" class="hs-card-title"></h3>
+      <p id="hs-card-desc" class="hs-card-desc"></p>
+      <button id="hs-fly-btn" class="pill-btn primary-pill small-pill" type="button">
+        Inspect Up Close (360°)
+      </button>
+    </aside>
+
+    <!-- Right-Side Chapter Rail -->
+    <nav id="chapter-rail" class="chapter-rail" aria-label="Monument chapters"></nav>
+
+    <!-- Free Explore Bottom Hint Bar -->
+    <div id="free-explore-bar" class="free-explore-bar is-hidden">
+      <span>Drag to Orbit · Scroll to Zoom · Right-Drag to Pan</span>
+      <button id="resume-scroll-btn" class="pill-btn primary-pill small-pill" type="button">
+        Resume Scroll Tour
+      </button>
+    </div>
+
+    <!-- Scrollable Height Track for Smooth Scroll Tour -->
+    <main id="scroll-track" class="scroll-track" aria-hidden="true">
+      <div class="scroll-spacer"></div>
+    </main>
+
+    <script defer src="./taj-mahal.bundle.js"></script>
+  </body>
+</html>
